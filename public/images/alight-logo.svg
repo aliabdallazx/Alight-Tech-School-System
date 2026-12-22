@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 64" role="img" aria-label="Alight Tech School System">
-  <rect width="64" height="64" rx="14" fill="#2563eb"/>
-  <path d="M32 10L14 52h10l3.6-9h8.8l3.6 9H50L32 10zm-2 26l2-5 2 5h-4z" fill="#fff"/>
-  <text x="78" y="38" fill="#17233a" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">ALIGHT TECH</text>
-  <text x="79" y="57" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" letter-spacing="1">SCHOOL SYSTEM</text>
-</svg>
