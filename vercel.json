@@ -1,0 +1,15 @@
+{
+  "buildCommand": "composer install --no-dev --optimize-autoloader && npm install && npm run build",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.3",
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
+  ]
+}
