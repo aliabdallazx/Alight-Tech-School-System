@@ -4,8 +4,8 @@ return [
 
     'Dashboard'=>'الرئيسية',
     'Dashboard_page'=>'لوحة التحكم',
-    'Main_title'=>'برنامج إدارة المدارس البسيط',
-    'Programname' => 'برنامج إدارة المدارس البسيط',
+    'Main_title'=>'Alight Tech School System',
+    'Programname' => 'Alight Tech School System',
     'change_language'=>'تغير اللغة',
     'Grades'=>'المراحل الدراسية',
     'Grades_list'=>'قائمة المراحل الدراسية',

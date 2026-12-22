@@ -109,7 +109,7 @@
                             <div class="clearfix"></div>
                         </a>
                         <ul id="Accounts-menu" class="collapse" data-parent="#sidebarnav">
-                            <li> <a href="{{route('Fees.index')}}">الرسوم الدراسية</a> </li>
+                            <li> <a href="{{route('Fees.index')}}">Tuition Fees</a> </li>
                         </ul>
                     </li>
 
@@ -120,7 +120,7 @@
                             <div class="clearfix"></div>
                         </a>
                         <ul id="Attendance-icon" class="collapse" data-parent="#sidebarnav">
-                            <li> <a href="{{ route('Attendance.index') }}">قائمة الحضور والغياب</a> </li>
+                            <li> <a href="{{ route('Attendance.index') }}">Attendance List</a> </li>
                         </ul>
                     </li>
 

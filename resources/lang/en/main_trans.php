@@ -4,8 +4,8 @@ return [
 
     'Dashboard'=>'Dashboard',
     'Dashboard_page'=>'Dashboard',
-    'Main_title' => 'School Management System',
-    'Programname' => 'School Management System',
+    'Main_title' => 'Alight Tech School System',
+    'Programname' => 'Alight Tech School System',
     'change_language'=>'language',
     'Grades'=>'Grades',
     'Grades_list'=>'Grades List',
