@@ -21,6 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'localeViewPath'          => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationViewPath::class,
         ]);
     })->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->render(function (\Throwable $exception) {
+            return response(get_class($exception).': '.$exception->getMessage(), 500);
+        });
         $exceptions->report(function (\Throwable $exception): void {
             error_log('Laravel exception: '.get_class($exception).': '.$exception->getMessage());
         });
