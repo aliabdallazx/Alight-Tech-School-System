@@ -4,6 +4,23 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+$publicPath = realpath(__DIR__.'/../public');
+$requestedPath = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+$staticPath = realpath($publicPath.'/'.ltrim($requestedPath, '/'));
+
+if (
+    $publicPath !== false
+    && $staticPath !== false
+    && str_starts_with($staticPath, $publicPath.DIRECTORY_SEPARATOR)
+    && is_file($staticPath)
+    && pathinfo($staticPath, PATHINFO_EXTENSION) !== 'php'
+) {
+    header('Content-Type: '.(mime_content_type($staticPath) ?: 'application/octet-stream'));
+    header('Content-Length: '.filesize($staticPath));
+    readfile($staticPath);
+    return;
+}
+
 $storageDirectories = [
     '/tmp/storage/app/private',
     '/tmp/storage/app/public',
@@ -49,4 +66,9 @@ require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
 $app->useStoragePath('/tmp/storage');
 
-$app->handleRequest(Request::capture());
+try {
+    $app->handleRequest(Request::capture());
+} catch (Throwable $exception) {
+    error_log('Laravel request failed: '.get_class($exception).': '.$exception->getMessage());
+    throw $exception;
+}
